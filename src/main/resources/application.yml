@@ -1,0 +1,41 @@
+tax:
+
+  rules:
+
+    - id: ICMS_SP_RJ_001
+      description: ICMS para venda de eletrônicos SP -> RJ
+      version: "1.0"
+      active: true
+
+      taxType: ICMS
+      category: ELECTRONICS
+      originState: SP
+      destinationState: RJ
+      customerType: INDIVIDUAL
+
+      minimumValue: 0
+      maximumValue: 999999
+
+      validFrom: 2026-01-01
+      validTo: 2030-12-31
+
+      rate: 0.18
+
+    - id: IPI_SP_MG_001
+      description: IPI para indústria SP -> MG
+      version: "1.0"
+      active: true
+
+      taxType: IPI
+      category: INDUSTRY
+      originState: SP
+      destinationState: MG
+      customerType: COMPANY
+
+      minimumValue: 0
+      maximumValue: 999999
+
+      validFrom: 2026-01-01
+      validTo: 2030-12-31
+
+      rate: 0.05
