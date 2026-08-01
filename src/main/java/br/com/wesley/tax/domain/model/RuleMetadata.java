@@ -1,5 +1,9 @@
 package br.com.wesley.tax.domain.model;
 
+import br.com.wesley.tax.domain.validation.ValidatorType;
+
+import java.util.List;
+
 public record RuleMetadata(
 
         String id,
@@ -10,7 +14,10 @@ public record RuleMetadata(
 
         boolean active,
 
-        int priority
+        int priority,
+
+        List<ValidatorType> enabledValidators
+
 
 ) {
 }

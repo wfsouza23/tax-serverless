@@ -2,44 +2,40 @@ package br.com.wesley.tax.domain.engine;
 
 import br.com.wesley.tax.domain.TaxContext;
 import br.com.wesley.tax.domain.model.TaxRule;
-import br.com.wesley.tax.domain.specification.TaxSpecification;
-import br.com.wesley.tax.domain.strategy.TaxCalculationStrategy;
+import br.com.wesley.tax.domain.validation.RuleValidator;
 import org.springframework.stereotype.Component;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 @Component
 public class RuleEvaluator {
 
-    private final List<TaxSpecification> specifications;
+    private final List<RuleValidator> validators;
 
     public RuleEvaluator(
-            List<TaxSpecification> specifications
-    ) {
-        this.specifications = specifications;
+            List<RuleValidator> validators) {
+        this.validators = validators;
     }
 
     public boolean evaluate(
             TaxContext context,
             TaxRule rule
     ) {
-        return specifications
-                .stream()
-                .allMatch(specification ->
-                        specification.isSatisfiedBy(
-                                context,
-                                rule
-                        )
+        return validators.stream()
+                .filter(
+                        validator ->
+                                rule.metadata()
+                                        .enabledValidators()
+                                        .contains(
+                                                validator.type()
+                                        )
+                )
+                .allMatch(
+                        validator ->
+                                validator.validate(
+                                        context,
+                                        rule
+                                )
                 );
     }
-
-    public BigDecimal execute(
-            TaxCalculationStrategy strategy,
-            TaxContext context,
-            TaxRule rule
-    ) {
-        return strategy.calculate(context, rule);
-    }
-
 }

@@ -14,21 +14,25 @@ public class TaxRuleResolver {
 
     public TaxRuleResolver(
             TaxRuleRepository repository,
-            RuleMatcher matcher
-    ) {
+            RuleMatcher matcher) {
+
         this.repository = repository;
         this.matcher = matcher;
+
     }
 
-    public TaxRule resolve(TaxContext context) {
+    public TaxRule resolve(
+            TaxContext context) {
+
         return matcher.match(
                         context,
                         repository.findAll()
                 )
                 .orElseThrow(() ->
                         new TaxRuleNotFoundException(
-                                "No tax rule found."
-                        )
-                );
+                                "No tax rule found for request"
+                        ));
+
     }
+
 }
