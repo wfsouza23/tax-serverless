@@ -2,24 +2,24 @@ package br.com.wesley.tax.domain.engine;
 
 import br.com.wesley.tax.domain.TaxContext;
 import br.com.wesley.tax.domain.model.TaxRule;
-import br.com.wesley.tax.domain.strategy.TaxCalculationStrategy;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
-
-@Component
+@Service
 public class TaxEngine {
 
-    public BigDecimal execute(
-            TaxCalculationStrategy strategy,
-            TaxContext context,
-            TaxRule rule
-    ) {
+    private final TaxRuleResolver resolver;
 
-        return strategy.calculate(
-                context,
-                rule
-        );
+    public TaxEngine(
+            TaxRuleResolver resolver) {
+
+        this.resolver = resolver;
+
+    }
+
+    public TaxRule resolve(
+            TaxContext context) {
+
+        return resolver.resolve(context);
 
     }
 

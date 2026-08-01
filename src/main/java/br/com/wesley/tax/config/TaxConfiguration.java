@@ -4,6 +4,7 @@ import br.com.wesley.tax.domain.enums.Category;
 import br.com.wesley.tax.domain.enums.CustomerType;
 import br.com.wesley.tax.domain.enums.State;
 import br.com.wesley.tax.domain.enums.TaxType;
+import br.com.wesley.tax.domain.validation.ValidatorType;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -90,6 +91,8 @@ public class TaxConfiguration {
          * Alíquota
          */
         private BigDecimal rate;
+
+        private List<ValidatorType> enabledValidators;
 
     }
 

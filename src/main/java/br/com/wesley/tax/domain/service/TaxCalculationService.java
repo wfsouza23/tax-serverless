@@ -1,8 +1,8 @@
 package br.com.wesley.tax.domain.service;
 
 import br.com.wesley.tax.domain.TaxContext;
-import br.com.wesley.tax.domain.engine.RuleEvaluator;
-import br.com.wesley.tax.domain.engine.TaxRuleResolver;
+import br.com.wesley.tax.domain.engine.TaxEngine;
+import br.com.wesley.tax.domain.model.TaxResult;
 import br.com.wesley.tax.domain.model.TaxRule;
 import br.com.wesley.tax.domain.strategy.TaxCalculationStrategy;
 import br.com.wesley.tax.domain.strategy.TaxStrategyResolver;
@@ -13,27 +13,46 @@ import java.math.BigDecimal;
 @Service
 public class TaxCalculationService {
 
-    private final TaxRuleResolver ruleResolver;
+    private final TaxEngine engine;
+
     private final TaxStrategyResolver strategyResolver;
-    private final RuleEvaluator evaluator;
 
     public TaxCalculationService(
-            TaxRuleResolver ruleResolver,
-            TaxStrategyResolver strategyResolver,
-            RuleEvaluator evaluator
-    ) {
-        this.ruleResolver = ruleResolver;
+            TaxEngine engine,
+            TaxStrategyResolver strategyResolver) {
+
+        this.engine = engine;
         this.strategyResolver = strategyResolver;
-        this.evaluator = evaluator;
+
     }
 
-    public BigDecimal calculate(TaxContext context) {
+    public TaxResult calculate(
+            TaxContext context) {
 
-        TaxRule rule = ruleResolver.resolve(context);
+        TaxRule rule =
+                engine.resolve(context);
 
         TaxCalculationStrategy strategy =
-                strategyResolver.resolve(rule.taxType());
+                strategyResolver.resolve(rule);
 
-        return evaluator.execute(strategy, context, rule);
+        BigDecimal tax =
+                strategy.calculate(
+                        context,
+                        rule
+                );
+
+        return new TaxResult(
+
+                rule,
+
+                context.price(),
+
+                tax,
+
+                context.price().add(tax)
+
+        );
+
     }
+
 }

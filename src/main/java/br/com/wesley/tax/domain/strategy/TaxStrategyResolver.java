@@ -1,34 +1,41 @@
 package br.com.wesley.tax.domain.strategy;
 
-import br.com.wesley.tax.domain.enums.TaxType;
-import org.springframework.stereotype.Component;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-
+import br.com.wesley.tax.domain.enums.CalculationType;
 import br.com.wesley.tax.domain.model.TaxRule;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
 
 @Component
 public class TaxStrategyResolver {
 
-    private final Map<TaxType, TaxCalculationStrategy> strategies;
+    private final List<TaxCalculationStrategy> strategies;
 
-    public TaxStrategyResolver(List<TaxCalculationStrategy> strategyList) {
+    public TaxStrategyResolver(
+            List<TaxCalculationStrategy> strategies) {
 
-        this.strategies = strategyList.stream()
-                .collect(Collectors.toMap(
-                        TaxCalculationStrategy::getTaxType,
-                        Function.identity()
-                ));
+        this.strategies = strategies;
+
     }
 
-    public TaxCalculationStrategy resolve(TaxType type) {
+    public TaxCalculationStrategy resolve(
+            TaxRule rule) {
 
-        return Optional.ofNullable(strategies.get(type))
+        CalculationType type =
+                rule.calculation().type();
+
+        return strategies.stream()
+
+                .filter(strategy ->
+                        strategy.supports(type))
+
+                .findFirst()
+
                 .orElseThrow(() ->
                         new IllegalArgumentException(
-                                "No strategy for " + type));
+                                "No strategy found for calculation type "
+                                        + type));
+
     }
+
 }

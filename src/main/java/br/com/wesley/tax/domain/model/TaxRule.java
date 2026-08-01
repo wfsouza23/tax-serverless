@@ -31,7 +31,7 @@ public record TaxRule(
 
         LocalDate validTo,
 
-        BigDecimal rate
+        Calculation calculation
 
 ) {
 }

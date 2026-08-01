@@ -1,41 +1,63 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: tax-serverless
+
 tax:
-
   rules:
+    ##########################################################
+    # REGRA 1 - ICMS
+    ##########################################################
 
-    - id: ICMS_SP_RJ_001
-      description: ICMS para venda de eletrônicos SP -> RJ
+    - id: ICMS_SP_RJ_PF
+      description: ICMS para venda de eletrônicos de SP para RJ - Pessoa Física
       version: "1.0"
       active: true
-
+      priority: 100
+      enabledValidators:
+        - CATEGORY
+        - ORIGIN_STATE
+        - DESTINATION_STATE
+        - CUSTOMER_TYPE
+        - VALUE_RANGE
+        - DATE
       taxType: ICMS
       category: ELECTRONICS
       originState: SP
       destinationState: RJ
-      customerType: INDIVIDUAL
-
-      minimumValue: 0
-      maximumValue: 999999
-
-      validFrom: 2026-01-01
+      customerType: PF
+      minimumValue: 0.00
+      maximumValue: 999999.99
+      validFrom: 2026-01-0
       validTo: 2030-12-31
+      calculation:
+        type: PERCENTAGE
+        value: 0.18
 
-      rate: 0.18
+    ##########################################################
+    # REGRA 2 - IPI
+    ##########################################################
 
-    - id: IPI_SP_MG_001
-      description: IPI para indústria SP -> MG
+    - id: IPI_BOOKS_SP_PJ
+      description: IPI para venda de livros para empresas
       version: "1.0"
       active: true
-
+      priority: 50
+      enabledValidators:
+        - CATEGORY
+        - CUSTOMER_TYPE
+        - DATE
       taxType: IPI
-      category: INDUSTRY
+      category: BOOKS
       originState: SP
       destinationState: MG
-      customerType: COMPANY
-
-      minimumValue: 0
-      maximumValue: 999999
-
+      customerType: PJ
+      minimumValue: 0.00
+      maximumValue: 999999.99
       validFrom: 2026-01-01
       validTo: 2030-12-31
-
-      rate: 0.05
+      calculation:
+        type: FIXED_VALUE
+        value: 25

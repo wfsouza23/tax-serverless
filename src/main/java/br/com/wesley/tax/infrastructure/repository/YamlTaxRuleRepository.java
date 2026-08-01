@@ -21,22 +21,6 @@ public class YamlTaxRuleRepository implements TaxRuleRepository {
     }
 
     @Override
-    public Optional<TaxRule> findByCategoryAndState(
-            Category category,
-            State state) {
-
-        return configuration.getRules()
-                .stream()
-                .filter(rule ->
-                        rule.isActive()
-                                && rule.getCategory() == category
-                                && rule.getOriginState() == state
-                )
-                .findFirst()
-                .map(this::toDomain);
-    }
-
-    @Override
     public List<TaxRule> findAll() {
 
         return configuration.getRules()
